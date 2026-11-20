@@ -8,7 +8,6 @@
 
 import { IkonaStrzalka } from "./Ikony";
 import Scena3D from "./Scena3D";
-import Ozdoby3D from "./Ozdoby3D";
 import { hero, linki } from "@/lib/dane";
 
 // Prop „scena3d" (domyślnie true) — używa go TYLKO tryb ZUI
@@ -27,18 +26,13 @@ export default function Hero({ scena3d = true }: { scena3d?: boolean } = {}) {
       {/* Dryfujące poświaty w tle — czysto dekoracyjne */}
       <div
         aria-hidden="true"
-        className="plywa1 pointer-events-none absolute left-1/2 top-1/4 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-akcent/15 blur-[130px] dark:bg-akcent/20"
-      />
-      <div
-        aria-hidden="true"
-        className="plywa2 pointer-events-none absolute right-[6%] top-[52%] h-80 w-80 rounded-full bg-fuchsia-400/10 blur-[110px] dark:bg-fuchsia-500/15"
+        className="plywa1 pointer-events-none absolute left-1/2 top-1/4 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-white/[0.03] blur-[130px]"
       />
       {/* Subtelna tekstura ziarna na całym tle */}
       <div aria-hidden="true" className="ziarno" />
 
-      {/* „Gwiazdy" — chipy z technologiami rozrzucone po CAŁYM hero,
-          jako tło dla planety (ruszają się tylko pod myszką) */}
-      <Ozdoby3D />
+      {/* MINIMALIZM: usunięte różowa poświata i dryfujące ozdoby
+          (<Ozdoby3D />) — hero ma jedną bohaterkę: planetę. */}
 
       {/* Na dużych ekranach: tekst mocno po lewej, wielka planeta 3D
           po prawej — to ona jest głównym elementem strony */}
@@ -59,17 +53,14 @@ export default function Hero({ scena3d = true }: { scena3d?: boolean } = {}) {
           </span>
         </div>
 
-        {/* Wielki nagłówek — imię + falujący gradient */}
-        <h1 className="mt-8 text-6xl font-extrabold leading-[1.02] tracking-tighter sm:text-7xl md:text-8xl lg:text-6xl xl:text-[4.75rem]">
+        {/* Wielki nagłówek — imię + specjalizacja, oba białe
+            (MINIMALIZM: bez fioletowo-różowego gradientu) */}
+        <h1 className="mt-8 text-6xl font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-7xl md:text-8xl lg:text-6xl xl:text-[4.75rem]">
           <span className="wjazd block" style={{ animationDelay: "0.1s" }}>
             {hero.imie}
           </span>
           <span className="wjazd block" style={{ animationDelay: "0.22s" }}>
-            {/* pb/-mb: tło gradientu obejmuje też ogonek „g" (bg-clip-text
-                przycina kolor do linii tekstu — bez tego „g" jest ucięte) */}
-            <span className="gradient-zywy inline-block bg-gradient-to-r from-akcent via-purple-500 to-pink-500 bg-clip-text pb-[0.15em] -mb-[0.15em] text-transparent">
-              {hero.imieAkcent}
-            </span>
+            {hero.imieAkcent}
           </span>
         </h1>
 
@@ -86,7 +77,7 @@ export default function Hero({ scena3d = true }: { scena3d?: boolean } = {}) {
             {/* „Zobacz prace" — przewija do portfolio (z błyskiem na hover) */}
             <a
               href="#portfolio"
-              className="blysk group inline-flex items-center justify-center gap-2 rounded-full bg-zinc-900 px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent hover:shadow-xl hover:shadow-akcent/25 dark:bg-white dark:text-zinc-900 dark:hover:bg-akcent dark:hover:text-white"
+              className="blysk group inline-flex items-center justify-center gap-2 rounded-full bg-zinc-900 px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:hover:text-zinc-950"
             >
               {hero.przyciskPrace}
               {/* Strzałka delikatnie przesuwa się na hover */}

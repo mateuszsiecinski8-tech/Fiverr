@@ -4,14 +4,14 @@
 // ============================================================
 
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-// Font Inter z Google Fonts — Next.js pobiera go przy budowaniu,
+// Font Geist (nowoczesny, techniczny krój od Vercela) z Google Fonts — Next.js pobiera go przy budowaniu,
 // więc strona nie „mruga" przy wczytywaniu.
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin", "latin-ext"], // latin-ext = polskie znaki (ą, ę, ś...)
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -42,7 +42,7 @@ export default function RootLayout({
     // Strona ma JEDEN motyw: ciemny, kosmiczny (klasa "dark" na stałe).
     // Jasny motyw usunęliśmy — nocne niebo z planetami to tożsamość strony.
     <html lang="en" className="dark">
-      <body className={`${inter.variable} font-sans`}>{children}</body>
+      <body className={`${geist.variable} font-sans`}>{children}</body>
     </html>
   );
 }

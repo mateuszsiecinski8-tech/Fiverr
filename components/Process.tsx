@@ -5,18 +5,16 @@
 // ============================================================
 
 import Reveal from "./Reveal";
-import OzdobyKosmos from "./OzdobyKosmos";
 import { proces } from "@/lib/dane";
 
 export default function Process() {
   return (
     <section id="proces" className="relative scroll-mt-20 px-5 py-24 md:px-8 md:py-32">
       {/* Kosmiczne smaczki w tle sekcji (dekoracja) */}
-      <OzdobyKosmos wariant="proces" />
       <div className="relative mx-auto max-w-6xl">
         {/* Nagłówek sekcji */}
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-akcent">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
             03 — Process
           </p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">

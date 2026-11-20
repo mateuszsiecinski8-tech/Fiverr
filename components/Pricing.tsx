@@ -15,7 +15,7 @@ export default function Pricing() {
       <div className="mx-auto max-w-6xl">
         {/* Nagłówek sekcji */}
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-akcent">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
             05 — Pricing
           </p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
@@ -68,7 +68,7 @@ export default function Pricing() {
                   rel="noopener noreferrer"
                   className={`relative z-10 mt-8 block rounded-full py-3.5 text-center text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
                     pakiet.wyrozniony
-                      ? "blysk bg-akcent text-white hover:bg-akcent-hover hover:shadow-lg hover:shadow-akcent/30"
+                      ? "blysk bg-akcent text-white hover:bg-akcent-hover"
                       : "border border-zinc-300 text-zinc-800 hover:border-akcent hover:text-akcent dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-akcent dark:hover:text-akcent"
                   }`}
                 >

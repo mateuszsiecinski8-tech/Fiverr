@@ -214,7 +214,7 @@ export default function Navbar() {
             href={linki.fiverr}
             target="_blank"
             rel="noopener noreferrer"
-            className="blysk ml-1 rounded-full bg-akcent px-5 py-2 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent-hover hover:shadow-lg hover:shadow-akcent/30"
+            className="blysk ml-1 rounded-full bg-akcent px-5 py-2 text-sm font-semibold text-zinc-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent-hover"
           >
             Hire me
           </a>
@@ -252,7 +252,7 @@ export default function Navbar() {
                 href={linki.fiverr}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-2xl bg-akcent px-4 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-akcent-hover"
+                className="block rounded-2xl bg-akcent px-4 py-3 text-center text-base font-semibold text-zinc-950 transition-colors hover:bg-akcent-hover"
               >
                 Hire me on Fiverr
               </a>

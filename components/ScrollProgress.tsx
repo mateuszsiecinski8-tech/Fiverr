@@ -26,7 +26,7 @@ export default function ScrollProgress() {
     <div
       ref={pasek}
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-akcent via-purple-500 to-pink-500"
+      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-white/70"
     />
   );
 }

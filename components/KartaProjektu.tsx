@@ -98,7 +98,7 @@ export default function KartaProjektu({
       onMouseEnter={wejscie}
       onMouseMove={ruch}
       onMouseLeave={wyjscie}
-      className={`kafel-projektu group relative block overflow-hidden rounded-3xl bg-zinc-800 shadow-sm [transition:transform_.18s_ease-out,box-shadow_.3s] hover:shadow-2xl hover:shadow-akcent/20 ${wysokosc}`}
+      className={`kafel-projektu group relative block overflow-hidden rounded-3xl bg-zinc-800 shadow-sm [transition:transform_.18s_ease-out,box-shadow_.3s] ${wysokosc}`}
     >
       {/* Warstwa 1: statyczna miniatura */}
       <Image

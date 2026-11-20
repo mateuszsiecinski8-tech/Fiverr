@@ -103,7 +103,7 @@ export default async function StronaProjektu({
             href={linki.fiverr}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-akcent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-akcent-hover"
+            className="rounded-full bg-akcent px-5 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-akcent-hover"
           >
             Hire me
           </a>
@@ -112,7 +112,7 @@ export default async function StronaProjektu({
 
       <main className="mx-auto max-w-5xl px-5 pb-24 pt-14 md:px-8 md:pt-20">
         {/* — NAGŁÓWEK — */}
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold uppercase tracking-[0.18em] text-akcent">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-500">
           <span>{studium.typ}</span>
           <span className="text-zinc-600">·</span>
           <span className="text-zinc-400">{studium.branza}</span>
@@ -173,7 +173,7 @@ export default async function StronaProjektu({
 
         {/* — ZADANIE — */}
         <section className="mt-20 grid gap-10 md:grid-cols-[10rem_1fr]">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-akcent">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-zinc-500">
             The brief
           </h2>
           <p className="max-w-2xl text-lg leading-relaxed text-zinc-300">{studium.brief}</p>
@@ -181,7 +181,7 @@ export default async function StronaProjektu({
 
         {/* — DECYZJE PROJEKTOWE (mięso case study) — */}
         <section className="mt-20 grid gap-10 md:grid-cols-[10rem_1fr]">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-akcent">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-zinc-500">
             Design decisions
           </h2>
           <ol className="max-w-2xl space-y-10">
@@ -201,7 +201,7 @@ export default async function StronaProjektu({
 
         {/* — NA CO PATRZEĆ — */}
         <section className="mt-20 grid gap-10 md:grid-cols-[10rem_1fr]">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-akcent">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-zinc-500">
             Worth a look
           </h2>
           <ul className="max-w-2xl space-y-4">
@@ -228,7 +228,7 @@ export default async function StronaProjektu({
             href={p.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="blysk mt-7 inline-flex items-center gap-3 rounded-full bg-akcent px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent-hover hover:shadow-xl hover:shadow-akcent/30"
+            className="blysk mt-7 inline-flex items-center gap-3 rounded-full bg-akcent px-7 py-4 font-bold text-zinc-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent-hover"
           >
             {p.zewnetrzny ? "Visit the live site" : "Open the live demo"}
             <IkonaStrzalka className="h-4 w-4 -rotate-45" />

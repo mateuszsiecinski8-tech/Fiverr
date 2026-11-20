@@ -67,6 +67,16 @@ import {
   dystansPrzystanku,
 } from "./kadry";
 
+/* ⭐ MINIMALIZM (listopad 2026): MNIEJ CIAŁ NIEBIESKICH.
+   Scena miała 7 obiektów: olbrzym, 2 księżyce, różowa planeta,
+   turkusowa planeta z własnym księżycem i słońce. Za dużo naraz —
+   oko nie wiedziało, gdzie patrzeć. Zostają tylko: olbrzym
+   z pierścieniami, jego DUŻY księżyc (przystanek Usługi) i słońce.
+   Sekcje Proces i Opinie oglądają teraz czysty, rozgwieżdżony
+   kosmos — spokojne tło pod tekst.
+   Chcesz z powrotem pełną scenę? Zmień `false` na `true`. */
+const POKAZ_DODATKOWE_CIALA = false;
+
 /* ============ TEKSTURY — 1:1 z produkcyjnej sceny hero ============ */
 
 /* Planeta główna: gazowy olbrzym (pasy kolorów + smugi „chmur"
@@ -968,7 +978,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       transparent: true, // patrz „NIE ZASŁANIAJ KADRU" niżej
     })
   );
-  uklad.add(ksiezyc2);
+  if (POKAZ_DODATKOWE_CIALA) uklad.add(ksiezyc2);
 
   // poświata za planetą
   const poswiata = new THREE.Sprite(
@@ -989,7 +999,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
     new THREE.MeshStandardMaterial({ map: tekstura(plotnoRozowej), roughness: 0.8 })
   );
   rozowa.position.copy(POZ_ROZOWEJ);
-  scena.add(rozowa);
+  if (POKAZ_DODATKOWE_CIALA) scena.add(rozowa);
   const poswiataRoz = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: tekstura(namalujPoswiate("240,111,174"), false),
@@ -999,7 +1009,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
   );
   poswiataRoz.scale.set(2.1, 2.1, 1);
   poswiataRoz.position.copy(POZ_ROZOWEJ).setZ(POZ_ROZOWEJ.z - 0.2);
-  scena.add(poswiataRoz);
+  if (POKAZ_DODATKOWE_CIALA) scena.add(poswiataRoz);
 
   /* ========== TURKUSOWA MINI-PLANETA (z księżycem) ========== */
   // W klasycznej wersji strony jest to ozdoba CSS (Ozdoby3D.tsx);
@@ -1010,7 +1020,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
     new THREE.MeshStandardMaterial({ map: tekstura(plotnoTurkusowej), roughness: 0.8 })
   );
   turkusowa.position.copy(POZ_TURKUSOWEJ);
-  scena.add(turkusowa);
+  if (POKAZ_DODATKOWE_CIALA) scena.add(turkusowa);
   const poswiataTurk = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: tekstura(namalujPoswiate("95,154,149"), false),
@@ -1020,7 +1030,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
   );
   poswiataTurk.scale.set(1.5, 1.5, 1);
   poswiataTurk.position.copy(POZ_TURKUSOWEJ).setZ(POZ_TURKUSOWEJ.z - 0.2);
-  scena.add(poswiataTurk);
+  if (POKAZ_DODATKOWE_CIALA) scena.add(poswiataTurk);
   // jej mały księżyc (na produkcji krąży w PRZECIWNĄ stronę niż
   // księżyce olbrzyma — zachowujemy ten szczegół)
   const powKsiezycaT = zbudujKsiezyc({
@@ -1043,7 +1053,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       transparent: true, // patrz „NIE ZASŁANIAJ KADRU" niżej
     })
   );
-  scena.add(ksiezycTurkusowej);
+  if (POKAZ_DODATKOWE_CIALA) scena.add(ksiezycTurkusowej);
 
   /* ========== SŁOŃCE (prawie biała kula + żółte halo) ==========
      DOKŁADNIE jak na produkcji: gładka, prawie biała kula

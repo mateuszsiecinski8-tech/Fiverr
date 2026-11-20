@@ -7,7 +7,6 @@
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 // EKSPERYMENT „ZUI Space Scroll": na desktopie hero+usługi zastępuje
 // kosmiczna podróż scrollem; na mobile/reduced-motion zostaje klasyka.
@@ -35,7 +34,6 @@ export default function Strona() {
           klasyka={
             <>
               <Hero />
-              <Marquee />
               <Services />
               <Portfolio />     {/* 3. Siatka bento z projektami */}
               <Process />       {/* 4. Cztery kroki współpracy */}

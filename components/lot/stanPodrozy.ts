@@ -24,14 +24,18 @@
     nie napisy typu „#e4dffd".
 
     Te same kolory (już jako zapis szesnastkowy) są w app/globals.css
-    przy każdej scenie — tam ubierają karty i nagłówki sekcji. */
+    przy każdej scenie — tam ubierają karty i nagłówki sekcji.
+
+    MINIMALIZM (listopad 2026): wszystkie przystanki mają TEN SAM
+    jasny kolor — kafelek w menu tylko przejeżdża, nie zmienia
+    barwy jak tęcza. Dawne kolory: liliowy, fiolet, mięta, róż, złoto. */
 export const KOLORY_PRZYSTANKOW: [number, number, number][] = [
-  [207, 201, 255], // 0. Start   — chłodny błękit kosmosu
-  [228, 223, 253], // 1. Usługi  — liliowy regolit księżyca
-  [201, 188, 255], // 2. Portfolio — fiolet gazowego olbrzyma
-  [181, 232, 221], // 3. Proces  — mięta turkusowej planety
-  [255, 196, 224], // 4. Opinie  — róż różowej planety
-  [255, 224, 168], // 5. Kontakt — ciepłe złoto słońca
+  [236, 236, 240], // 0. Start
+  [236, 236, 240], // 1. Usługi
+  [236, 236, 240], // 2. Portfolio
+  [236, 236, 240], // 3. Proces
+  [236, 236, 240], // 4. Opinie
+  [236, 236, 240], // 5. Kontakt
 ];
 
 /** Funkcja, którą wywołujemy przy każdej zmianie pozycji. */

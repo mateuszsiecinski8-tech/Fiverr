@@ -66,7 +66,7 @@ export default function Footer() {
             href={linki.fiverr}
             target="_blank"
             rel="noopener noreferrer"
-            className="blysk group inline-flex shrink-0 items-center gap-3 rounded-full bg-akcent px-8 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent-hover hover:shadow-xl hover:shadow-akcent/30"
+            className="blysk group inline-flex shrink-0 items-center gap-3 rounded-full bg-akcent px-8 py-4 font-bold text-zinc-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-akcent-hover"
           >
             {stopka.zachetaPrzycisk}
             <IkonaStrzalka className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

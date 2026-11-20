@@ -5,7 +5,6 @@
 // ============================================================
 
 import Reveal from "./Reveal";
-import OzdobyKosmos from "./OzdobyKosmos";
 import { IkonaGwiazdka } from "./Ikony";
 import { opinie } from "@/lib/dane";
 
@@ -13,11 +12,10 @@ export default function Testimonials() {
   return (
     <section id="opinie" className="relative scroll-mt-20 bg-zinc-50 px-5 py-24 md:px-8 md:py-32 dark:bg-zinc-900/40">
       {/* Kosmiczne smaczki w tle sekcji (dekoracja) */}
-      <OzdobyKosmos wariant="opinie" />
       <div className="relative mx-auto max-w-6xl">
         {/* Nagłówek sekcji */}
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-akcent">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
             04 — Reviews
           </p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">

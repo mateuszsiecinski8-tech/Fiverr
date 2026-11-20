@@ -269,10 +269,14 @@ export const PRZYSTANKI: Przystanek[] = [
     cel: { typ: "punkt", v: POZ_SLONCA },
     kierunek: { typ: "odPunktu", skad: POZ_ROZOWEJ },
     promien: R_SLONCE,
-    ulamek: 0.62,
+    /* MINIMALIZM (listopad 2026): słońce już NIE jest wielką
+       świecącą podłogą (było: ulamek 0.62, kadr.y 0.74) — rozjaśniało
+       całe tło na szaro i biały tekst ginął. Teraz to mała, jasna
+       tarcza nisko w kadrze, a nad nią ciemny kosmos pod tekst. */
+    ulamek: 0.16,
     fov: 52,
-    obrot: 4, // mniejszy przechył — horyzont ma być spokojny, nie krzywy
-    kadr: { x: 0.0, y: 0.74 },
+    obrot: 0, // horyzont prosty — spokój
+    kadr: { x: 0.0, y: 0.56 },
   },
 ];
 

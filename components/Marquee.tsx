@@ -18,7 +18,7 @@ function Tasma() {
           className="flex items-center gap-10 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-600"
         >
           {haslo}
-          <span className="text-akcent">✦</span>
+          <span className="text-zinc-600">✦</span>
         </span>
       ))}
     </div>

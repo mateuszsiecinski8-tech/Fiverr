@@ -6,7 +6,6 @@
 
 import Reveal from "./Reveal";
 import KartaSpotlight from "./KartaSpotlight";
-import OzdobyKosmos from "./OzdobyKosmos";
 import { IkonaMonitor, IkonaPaleta, IkonaWarstwy, IkonaPtaszek } from "./Ikony";
 import { uslugi } from "@/lib/dane";
 
@@ -22,11 +21,10 @@ export default function Services() {
     // scroll-mt-20 = po kliknięciu w menu sekcja nie chowa się pod navbar
     <section id="uslugi" className="relative scroll-mt-20 px-5 py-24 md:px-8 md:py-32">
       {/* Kosmiczne smaczki w tle sekcji (dekoracja) */}
-      <OzdobyKosmos wariant="uslugi" />
       <div className="relative mx-auto max-w-6xl">
         {/* Nagłówek sekcji */}
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-akcent">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
             01 — Services
           </p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
@@ -43,7 +41,7 @@ export default function Services() {
               // a KartaSpotlight dodaje poświatę podążającą za kursorem
               <Reveal key={usluga.tytul} opoznienie={indeks * 0.12}>
                 <KartaSpotlight className="h-full rounded-3xl">
-                <article className="group h-full rounded-3xl border border-zinc-200 bg-zinc-50/50 p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-akcent/40 hover:shadow-xl hover:shadow-akcent/10 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-akcent/40">
+                <article className="group h-full rounded-3xl border border-zinc-200 bg-zinc-50/50 p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-akcent/40 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-akcent/40">
                   {/* Ikona w kolorowym kwadracie */}
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-akcent/10 text-akcent transition-transform duration-300 group-hover:scale-110">
                     <Ikona className="h-7 w-7" />

@@ -1,8 +1,11 @@
 /* ============================================================
    STYLE GLOBALNE + KOLORY CAŁEJ STRONY
    ============================================================
-   Chcesz zmienić kolor akcentu (fiolet)? Zmień DWIE wartości
-   w sekcji @theme poniżej — cała strona przemaluje się sama.
+   Chcesz zmienić kolor akcentu? Zmień DWIE wartości w sekcji @theme
+   poniżej — cała strona przemaluje się sama.
+   MINIMALIZM (listopad 2026): akcent jest teraz BIAŁY. Interfejs jest
+   monochromatyczny (biel + odcienie szarości), a jedynym kolorem
+   na stronie są planety w scenie 3D. Mniej kolorów = spokojniej.
    ============================================================ */
 
 @import "tailwindcss";
@@ -13,11 +16,11 @@
 
 @theme {
   /* 🎨 GŁÓWNY KOLOR AKCENTU — zmień tu, jeśli chcesz inny kolor */
-  --color-akcent: #6d5dfc;        /* fiolet-indygo */
-  --color-akcent-hover: #5a49e8;  /* ciemniejszy odcień na hover */
+  --color-akcent: #fafafa;        /* prawie biel (dawniej fiolet #6d5dfc) */
+  --color-akcent-hover: #d4d4d8;  /* jasnoszary na hover */
 
-  /* Font — Inter jest podpinany w app/layout.tsx */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+  /* Font — Geist jest podpinany w app/layout.tsx */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
 }
 
@@ -40,7 +43,7 @@ body {
 /* Zaznaczanie tekstu w kolorze akcentu — miły detal */
 ::selection {
   background-color: var(--color-akcent);
-  color: white;
+  color: #09090b; /* ciemny tekst na białym zaznaczeniu */
 }
 
 /* ============================================================
@@ -351,32 +354,20 @@ body {
    --pl      = kolor akcentu (napisy, obwódki)
    --pl-rgb  = ten sam kolor „na surowo", do przezroczystości
    --pl-tlo  = ciemny odcień, którym przyciemniamy tło pod tekstem */
-.tryb-lot #uslugi {
-  --pl: #e4dffd;            /* jasny liliowy regolit — duży księżyc */
-  --pl-rgb: 228, 223, 253;
-  --pl-tlo: 20, 17, 38;
+/* MINIMALIZM: wszystkie sceny mają tę samą, neutralną biel.
+   Dawniej każda sekcja dostawała kolor swojej planety (liliowy,
+   fiolet, mięta, róż, złoto) — wyglądało to jak tęcza. Teraz kolor
+   niosą WYŁĄCZNIE planety, a tekst jest zawsze spokojny i biały.
+   Zostaje tylko --pl-tlo: ciemny cień pod literami dla czytelności. */
+.tryb-lot section[id] {
+  --pl: #f4f4f5;
+  --pl-rgb: 244, 244, 245;
 }
-.tryb-lot #portfolio {
-  --pl: #c9bcff;            /* fiolet olbrzyma — jego pasy chmur */
-  --pl-rgb: 201, 188, 255;
-  --pl-tlo: 15, 10, 36;
-}
-.tryb-lot #proces {
-  --pl: #b5e8dd;            /* mięta — rozświetlony brzeg turkusowej */
-  --pl-rgb: 181, 232, 221;
-  --pl-tlo: 5, 24, 28;
-}
-.tryb-lot #opinie {
-  --pl: #ffc4e0;            /* róż — różowa planeta */
-  --pl-rgb: 255, 196, 224;
-  --pl-tlo: 34, 7, 24;
-}
-.tryb-lot #kontakt {
-  --pl: #ffe0a8;            /* ciepłe złoto — słońce */
-  --pl-rgb: 255, 224, 168;
-  --pl-tlo: 8, 6, 14;       /* NEUTRALNA czerń, nie brąz — złoto ma
-                               na niej błyszczeć, a nie brudzić się */
-}
+.tryb-lot #uslugi { --pl-tlo: 9, 9, 14; }
+.tryb-lot #portfolio { --pl-tlo: 9, 9, 14; }
+.tryb-lot #proces { --pl-tlo: 9, 9, 14; }
+.tryb-lot #opinie { --pl-tlo: 9, 9, 14; }
+.tryb-lot #kontakt { --pl-tlo: 9, 9, 14; }
 
 /* --- 1b. HERO i wspólna kanwa --- */
 /* Kanwa pojawia się dopiero, gdy scena 3D jest zbudowana (klasę
@@ -673,26 +664,21 @@ body {
    matowe, ze światłem złapanym na GÓRNEJ krawędzi (bo słońce
    w tej scenie świeci z góry-lewej).
    ============================================================ */
-.tryb-lot #uslugi article {
-  background: linear-gradient(
-    158deg,
-    rgba(233, 229, 255, 0.11) 0%,
-    rgba(22, 19, 42, 0.62) 62%,
-    rgba(16, 13, 32, 0.72) 100%
-  ) !important;
-  border-color: rgba(var(--pl-rgb), 0.2) !important;
-  border-top-color: rgba(255, 255, 255, 0.3) !important;
-  backdrop-filter: blur(12px) saturate(115%);
-  box-shadow:
-    0 32px 74px -34px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+/* MINIMALIZM: karty Usług i Opinii to TO SAMO neutralne, ciemne
+   szkło — bez fioletowego (Usługi) i różowego (Opinie) zabarwienia.
+   Jeden styl kart w całej podróży = spokojniej i spójniej. */
+.tryb-lot #uslugi article,
+.tryb-lot #opinie figure {
+  background: rgba(12, 12, 16, 0.58) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-top-color: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.9) !important;
 }
-.tryb-lot #uslugi article:hover {
-  border-color: rgba(var(--pl-rgb), 0.48) !important;
-  box-shadow:
-    0 40px 90px -34px rgba(0, 0, 0, 0.95),
-    0 0 60px -20px rgba(var(--pl-rgb), 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+.tryb-lot #uslugi article:hover,
+.tryb-lot #opinie figure:hover {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 36px 84px -36px rgba(0, 0, 0, 0.95) !important;
 }
 /* kwadrat z ikoną — jak wgłębienie w skale, z jasnym rantem */
 .tryb-lot #uslugi article > div:first-child {
@@ -702,10 +688,10 @@ body {
 }
 .tryb-lot #uslugi article p,
 .tryb-lot #uslugi article span {
-  color: rgba(226, 223, 245, 0.82) !important;
+  color: rgba(228, 228, 231, 0.78) !important;
 }
 .tryb-lot #uslugi article h3 {
-  color: #f4f2ff !important;
+  color: #fafafa !important;
 }
 
 /* ============================================================
@@ -817,14 +803,15 @@ body {
    brzegiem planety. Numery są duże i miętowe, jak podświetlone
    znaki, a linia między nimi gaśnie w prawo, sugerując drogę.
    ============================================================ */
+/* MINIMALIZM: numery kroków to cicha szarość bez świecenia;
+   na hover bieleją. */
 .tryb-lot #proces span[class*="text-5xl"] {
-  color: rgba(var(--pl-rgb), 0.7) !important;
-  text-shadow: 0 0 28px rgba(var(--pl-rgb), 0.35);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  color: rgba(255, 255, 255, 0.28) !important;
+  text-shadow: none;
+  transition: color 0.3s ease;
 }
 .tryb-lot #proces .group:hover span[class*="text-5xl"] {
-  color: #e6fffa !important;
-  text-shadow: 0 0 34px rgba(var(--pl-rgb), 0.65);
+  color: #fafafa !important;
 }
 .tryb-lot #proces [class*="h-px"] {
   background: linear-gradient(
@@ -834,10 +821,10 @@ body {
   ) !important;
 }
 .tryb-lot #proces h3 {
-  color: #eafffb !important;
+  color: #fafafa !important;
 }
 .tryb-lot #proces p {
-  color: rgba(214, 240, 235, 0.78) !important;
+  color: rgba(228, 228, 231, 0.72) !important;
   text-shadow: 0 2px 16px rgba(var(--pl-tlo), 0.95);
 }
 
@@ -847,37 +834,18 @@ body {
    scenach: różowa poświata od góry, gwiazdki w kolorze różowego
    złota (bursztyn kłóciłby się z planetą).
    ============================================================ */
-.tryb-lot #opinie figure {
-  background: linear-gradient(
-    165deg,
-    rgba(255, 196, 224, 0.13) 0%,
-    rgba(40, 9, 28, 0.68) 58%,
-    rgba(28, 6, 20, 0.78) 100%
-  ) !important;
-  border-color: rgba(var(--pl-rgb), 0.22) !important;
-  border-top-color: rgba(255, 220, 238, 0.32) !important;
-  backdrop-filter: blur(12px) saturate(115%);
-  box-shadow:
-    0 32px 74px -34px rgba(40, 0, 22, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.13) !important;
-}
-.tryb-lot #opinie figure:hover {
-  border-color: rgba(var(--pl-rgb), 0.5) !important;
-  box-shadow:
-    0 40px 90px -34px rgba(40, 0, 22, 0.95),
-    0 0 60px -20px rgba(var(--pl-rgb), 0.42) !important;
-}
-/* gwiazdki: różowe złoto zamiast bursztynu */
+/* (wygląd kart opinii: wspólny z Usługami — patrz SCENA 1) */
+/* gwiazdki ocen: biel zamiast koloru */
 .tryb-lot #opinie .text-amber-400 {
-  color: #ffd0a3 !important;
+  color: #fafafa !important;
 }
 .tryb-lot #opinie blockquote {
-  color: #f8e6f0 !important;
+  color: rgba(244, 244, 245, 0.88) !important;
 }
 /* kółko z inicjałem autora */
 .tryb-lot #opinie figcaption span:first-child {
-  background: rgba(var(--pl-rgb), 0.18) !important;
-  color: #ffe2f0 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fafafa !important;
 }
 
 /* ============================================================
@@ -925,53 +893,27 @@ body {
 .tryb-lot #kontakt .ziarno {
   display: none !important;
 }
-/* nagłówek finału — ciepły gradient zamiast płaskiej bieli */
+/* MINIMALIZM: finał bez złotego gradientu — czysta biel.
+   Słońce w scenie 3D i tak daje ciepło; tekst nie musi go powtarzać. */
 .tryb-lot #kontakt h2 {
-  background: linear-gradient(180deg, #fffaf0 0%, #ffe7bc 52%, #ffc978 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  text-shadow: none;
-  filter: drop-shadow(0 6px 30px rgba(255, 180, 70, 0.28));
-  /* ⚠️ BEZ TYCH DWÓCH LINIJEK OGONKI LITER SĄ UCIĘTE.
-     Dlaczego: `background-clip: text` maluje litery TŁEM elementu,
-     a tło kończy się na krawędzi jego pudełka. Nagłówek ma tu
-     rozmiar 60 px i interlinię też 60 px (klasa `text-6xl`), więc
-     pudełko dwóch linijek ma DOKŁADNIE 120 px — ani piksela zapasu.
-     Ogonki liter „g", „y", „j" schodzą poniżej tej granicy i po
-     prostu znikają razem z tłem.
-     Zwykły biały tekst by się nie przyciął — przycina się tylko
-     tekst malowany gradientem. Stąd błąd był widoczny wyłącznie
-     w trybie lotu i tylko na tej jednej scenie.
-     Lekarstwo: odrobinę luźniejsza interlinia + dolny margines
-     wewnętrzny, który przedłuża pudełko tła pod linię pisma. */
-  line-height: 1.12;
-  padding-bottom: 0.14em;
+  color: #fafafa !important;
+  text-shadow: 0 2px 28px rgba(9, 9, 14, 0.85);
 }
 .tryb-lot #kontakt p {
-  color: rgba(255, 235, 205, 0.78) !important;
+  color: rgba(244, 244, 245, 0.72) !important;
 }
-/* GŁÓWNY PRZYCISK — złoto zamiast fioletu marki */
+/* główny przycisk: biały, ciemny napis — tak jak w całym interfejsie */
 .tryb-lot #kontakt a[class*="bg-akcent"] {
-  background: linear-gradient(135deg, #ffeec4 0%, #ffc85f 52%, #ffa53d 100%) !important;
-  color: #2c1a04 !important;
-  box-shadow:
-    0 20px 54px -16px rgba(255, 170, 60, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 18px 50px -18px rgba(255, 255, 255, 0.35) !important;
 }
-.tryb-lot #kontakt a[class*="bg-akcent"]:hover {
-  box-shadow:
-    0 28px 76px -14px rgba(255, 185, 75, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-}
-/* przycisk z e-mailem — cienki złoty kontur */
+/* przycisk z e-mailem — cienki, jasny kontur */
 .tryb-lot #kontakt a[class*="border-zinc-700"] {
-  border-color: rgba(255, 214, 140, 0.38) !important;
-  color: rgba(255, 236, 205, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: rgba(244, 244, 245, 0.9) !important;
 }
 .tryb-lot #kontakt a[class*="border-zinc-700"]:hover {
-  border-color: rgba(255, 214, 140, 0.75) !important;
-  color: #fff8ec !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #ffffff !important;
 }
 
 /* --- 6. DROBIAZGI WSPÓLNE: cienkie linie i separatory --- */

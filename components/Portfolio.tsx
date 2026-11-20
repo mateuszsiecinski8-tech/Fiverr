@@ -29,7 +29,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import KartaProjektu from "./KartaProjektu";
-import OzdobyKosmos from "./OzdobyKosmos";
 import { IkonaStrzalka } from "./Ikony";
 import { portfolio, projektyWyroznione } from "@/lib/dane";
 
@@ -70,11 +69,10 @@ export default function Portfolio() {
       className="relative scroll-mt-20 bg-zinc-50 px-5 py-24 md:px-8 md:py-32 dark:bg-zinc-900/40"
     >
       {/* Kosmiczne smaczki w tle sekcji (dekoracja) */}
-      <OzdobyKosmos wariant="portfolio" />
       <div className="relative mx-auto max-w-6xl">
         {/* Nagłówek sekcji (z licznikiem projektów) */}
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-akcent">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
             02 — Portfolio
           </p>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
@@ -99,7 +97,7 @@ export default function Portfolio() {
             <Reveal key={projekt.tytul} opoznienie={indeks * 0.1}>
               <Link
                 href={`/case/${projekt.slug}`}
-                className="kafel-projektu group relative block h-80 overflow-hidden rounded-3xl border border-akcent/25 bg-zinc-800 shadow-xl shadow-akcent/10 transition-all duration-300 hover:-translate-y-1 hover:border-akcent/60 hover:shadow-2xl hover:shadow-akcent/20 md:h-[30rem]"
+                className="kafel-projektu group relative block h-80 overflow-hidden rounded-3xl border border-akcent/25 bg-zinc-800 shadow-xl shadow-akcent/10 transition-all duration-300 hover:-translate-y-1 hover:border-akcent/60 md:h-[30rem]"
               >
                 <Image
                   src={projekt.obraz}
@@ -115,7 +113,7 @@ export default function Portfolio() {
                   {/* Odznaka „Prawdziwy klient" — jedyne miejsce
                       z gradientem, bo to jedyna rzecz, która musi
                       krzyczeć na tej sekcji */}
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-akcent to-pink-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg shadow-akcent/30">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-950">
                     ★ {projekt.odznaka}
                   </span>
                   <h3 className="mt-4 text-2xl font-bold leading-tight text-white md:text-[1.7rem]">
