@@ -53,7 +53,7 @@ export default function Footer() {
 
       <div className="relative mx-auto max-w-6xl">
         {/* ===== 1. OSTATNIE WEZWANIE DO DZIAŁANIA ===== */}
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-14 md:flex-row md:items-end">
+        <div className="stopka-cta flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-14 md:flex-row md:items-end">
           <div>
             <h2 className="max-w-lg text-3xl font-bold tracking-tight md:text-4xl">
               {stopka.zachetaNaglowek}

@@ -191,12 +191,18 @@ export const PRZYSTANKI: Przystanek[] = [
   {
     nazwa: "uslugi",
     cel: { typ: "ksiezyc" },
-    kierunek: { typ: "ksiezyc", unies: -31, wzdluz: 69 },
+    /* SPOKOJNIEJ (listopad 2026): kamera wyraźnie NAD pierścieniami
+       (unies +42°) i z boku orbity (wzdluz 125°) — pierścienie
+       zostają pod kadrem zamiast przecinać go szarą smugą, a olbrzym
+       i inne planety wypadają poza kadr. Zostaje sam księżyc,
+       większy, w prawej dolnej części, z wyraźną granicą dnia
+       i nocy — ta sama „fotograficzna" recepta co w Opiniach. */
+    kierunek: { typ: "ksiezyc", unies: 42, wzdluz: 125 },
     promien: R_KSIEZYC,
-    ulamek: 0.22,
-    fov: 52,
-    obrot: 6,
-    kadr: { x: 0.24, y: 0.02 },
+    ulamek: 0.4,
+    fov: 48,
+    obrot: 0,
+    kadr: { x: 0.3, y: 0.18 },
     pion: "pierscienie",
   },
 
@@ -280,15 +286,29 @@ export const PRZYSTANKI: Przystanek[] = [
                                tylko jej górną część.
      Efekt: nagłówek i przyciski wiszą tuż nad jasną powierzchnią,
      jak satelita na niskiej orbicie. */
+  /* ⭐ FINAŁ v5 (listopad 2026): ZAĆMIENIE — „WSCHÓD SŁOŃCA ZZA PLANETY".
+     Kamera stoi ZA olbrzymem, po jego nocnej stronie, i patrzy w słońce.
+     Olbrzym zasłania dół kadru czarną tarczą, a słońce wychodzi zza
+     jego krawędzi dosłownie o ułamek stopnia — atmosfera rozbłyskuje
+     wtedy cienką, świetlistą obwódką (shader „pod światło" w silniku).
+     To kadr ze zdjęć sond kosmicznych: najmocniejsze możliwe zakończenie.
+
+     Liczby NIE są na oko — policzył je skrypt (geometria: słońce,
+     środek olbrzyma, promień 1.35): kamera 3,6 jednostki za olbrzymem
+     na linii słońce→olbrzym, uniesiona o 1,8 nad tę linię. Wtedy
+     środek słońca wypada 0,33° NAD krawędzią tarczy, a samo słońce
+     ma ok. 1,2° promienia — więc wystaje zza planety tylko częściowo.
+     Zmieniasz POZ_SLONCA / SRODEK_OLBRZYMA? Trzeba przeliczyć. */
   {
     nazwa: "kontakt",
     cel: { typ: "punkt", v: POZ_SLONCA },
-    kierunek: { typ: "odPunktu", skad: POZ_ROZOWEJ },
+    kierunek: { typ: "staly", v: [0.175, -0.153, 0.973] },
     promien: R_SLONCE,
-    ulamek: 0.62,
-    fov: 52,
-    obrot: 4, // mniejszy przechył — horyzont ma być spokojny, nie krzywy
-    kadr: { x: 0.0, y: 0.74 },
+    ulamek: 0.05, // nieużywane — odległość jest podana na sztywno niżej
+    dystansNaSztywno: 15.57,
+    fov: 50,
+    obrot: -5, // lekki przechył horyzontu = dynamika
+    kadr: { x: 0.0, y: 0.18 },
   },
 ];
 

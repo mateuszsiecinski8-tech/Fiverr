@@ -1067,6 +1067,28 @@ body {
   );
 }
 
+/* STOPKA W TRYBIE LOTU (listopad 2026): bez czarnego bloku.
+   (Stopka leży POZA kontenerem .tryb-lot, stąd `body:has(.tryb-lot)` —
+   „jeśli gdziekolwiek na stronie działa tryb lotu".)
+   Scena 3D jest przyklejona do ekranu, więc pod stopką nadal widać
+   finał — czarną tarczę olbrzyma ze świetlistą obwódką. Stopka staje
+   się przezroczystą warstwą NA tym kadrze, zamiast zasłaniać go ścianą.
+   Lekkie przyciemnienie od dołu trzyma drobny tekst czytelnym.
+   Drugie wezwanie do działania znika — dubluje sekcję Kontakt,
+   która jest tuż nad stopką. */
+body:has(.tryb-lot) .stopka-kosmos {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+body:has(.tryb-lot) .stopka-luna,
+body:has(.tryb-lot) .stopka-cta {
+  display: none;
+}
+
 /* --- 7. KAFELEK PODRÓŻY W MENU ---
    Zastąpił pasek kropek przy lewej krawędzi ekranu (a ten wcześniej
    „kule sąsiadów" w rogach kadru). Za każdym razem ta sama nauka:
