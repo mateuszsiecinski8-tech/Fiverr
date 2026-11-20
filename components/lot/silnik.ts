@@ -67,15 +67,15 @@ import {
   dystansPrzystanku,
 } from "./kadry";
 
-/* ⭐ MINIMALIZM (listopad 2026): MNIEJ CIAŁ NIEBIESKICH.
-   Scena miała 7 obiektów: olbrzym, 2 księżyce, różowa planeta,
-   turkusowa planeta z własnym księżycem i słońce. Za dużo naraz —
-   oko nie wiedziało, gdzie patrzeć. Zostają tylko: olbrzym
-   z pierścieniami, jego DUŻY księżyc (przystanek Usługi) i słońce.
-   Sekcje Proces i Opinie oglądają teraz czysty, rozgwieżdżony
-   kosmos — spokojne tło pod tekst.
-   Chcesz z powrotem pełną scenę? Zmień `false` na `true`. */
-const POKAZ_DODATKOWE_CIALA = false;
+/* ⭐ PRZEŁĄCZNIK DODATKOWYCH CIAŁ NIEBIESKICH.
+   `true`  = pełna scena: olbrzym, 2 księżyce, różowa planeta,
+             turkusowa planeta z własnym księżycem i słońce.
+   `false` = wersja oszczędna: tylko olbrzym, jego DUŻY księżyc
+             (przystanek Usługi) i słońce; Proces i Opinie oglądają
+             wtedy czysty, rozgwieżdżony kosmos.
+   (Listopad 2026: testowaliśmy `false`, wróciliśmy do pełnej sceny —
+   minimalizm zostaje tylko w kolorach interfejsu.) */
+const POKAZ_DODATKOWE_CIALA = true; // ← przywrócone: pełna scena ZUI
 
 /* ============ TEKSTURY — 1:1 z produkcyjnej sceny hero ============ */
 
