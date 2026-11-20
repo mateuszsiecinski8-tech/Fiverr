@@ -88,16 +88,23 @@ function namalujPlanete(): HTMLCanvasElement {
   c.height = 1024;
   const ctx = c.getContext("2d")!;
 
-  // pionowy gradient pasów (od bieguna do bieguna) — kolory z produkcji
+  /* REALIZM (listopad 2026): paleta Saturna zamiast fioletu i różu.
+     Prawdziwe gazowe olbrzymy mają ZGASZONE kolory — piasek, ochrę,
+     kość słoniową, a ciemniejsze są tylko bieguny. Kontrast między
+     pasami jest mały; to on robi „drogi", a nie krzykliwy wygląd. */
   const grad = ctx.createLinearGradient(0, 0, 0, 1024);
-  grad.addColorStop(0.0, "#2a1e63");
-  grad.addColorStop(0.18, "#5b47d6");
-  grad.addColorStop(0.34, "#8b7cf7");
-  grad.addColorStop(0.46, "#d17ce8");
-  grad.addColorStop(0.58, "#f0a6d8");
-  grad.addColorStop(0.7, "#6d5dfc");
-  grad.addColorStop(0.85, "#3b2f8f");
-  grad.addColorStop(1.0, "#221a52");
+  grad.addColorStop(0.0, "#3a3328");
+  grad.addColorStop(0.1, "#5d5140");
+  grad.addColorStop(0.22, "#8f7d61");
+  grad.addColorStop(0.32, "#b9a27c");
+  grad.addColorStop(0.4, "#d6c39d");
+  grad.addColorStop(0.47, "#e4d6b6");
+  grad.addColorStop(0.53, "#cdb68d");
+  grad.addColorStop(0.6, "#dccbab");
+  grad.addColorStop(0.68, "#b39a72");
+  grad.addColorStop(0.78, "#917c5c");
+  grad.addColorStop(0.9, "#5f533f");
+  grad.addColorStop(1.0, "#38312a");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 2048, 1024);
 
@@ -124,19 +131,20 @@ function namalujPlanete(): HTMLCanvasElement {
       ctx.restore();
     }
   };
-  smuga(26, 6, 28, 0.07, 3); // pasy jak na produkcji
-  smuga(22, 2, 8, 0.05, 1.2); // dodatkowy drobny detal (widoczny z bliska)
+  smuga(26, 6, 28, 0.06, 3); // szerokie pasy chmur
+  smuga(22, 2, 8, 0.045, 1.2); // dodatkowy drobny detal (widoczny z bliska)
 
-  // Turkusowe „burze" — każdą rysujemy też w kopii przesuniętej
+  // Ciemniejsze, brązowawe „burze" (jak owale na Jowiszu/Saturnie,
+  // tylko ściszone) — każdą rysujemy też w kopii przesuniętej
   // o ±szerokość, żeby te przy krawędzi płynnie owijały się przez szew.
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 9; i++) {
     const cx = Math.random() * 2048;
-    const cy = 240 + Math.random() * 560;
-    const rx = 52 + Math.random() * 120;
-    const ry = 14 + Math.random() * 24;
+    const cy = 260 + Math.random() * 520;
+    const rx = 40 + Math.random() * 100;
+    const ry = 10 + Math.random() * 18;
     ctx.save();
-    ctx.filter = "blur(4px)";
-    ctx.fillStyle = `rgba(79,209,197,${(0.05 + Math.random() * 0.1).toFixed(3)})`;
+    ctx.filter = "blur(5px)";
+    ctx.fillStyle = `rgba(110,80,52,${(0.06 + Math.random() * 0.08).toFixed(3)})`;
     for (const przesun of [-2048, 0, 2048]) {
       ctx.beginPath();
       ctx.ellipse(cx + przesun, cy, rx, ry, 0, 0, Math.PI * 2);
@@ -147,52 +155,81 @@ function namalujPlanete(): HTMLCanvasElement {
   return c;
 }
 
-/* Różowa planeta (bez lądów, miękkie pasy) — jak na produkcji. */
+/* PLANETA SKALISTA (dawniej „różowa") — REALIZM, listopad 2026.
+   Wzór: Mars. Rdzawa, ZGASZONA czerwień (nie róż), ciemne plamy
+   bazaltowych równin, jaśniejsze pyłowe pustynie i białe czapy
+   polarne. Skalista planeta nie ma pasów — ma „kontynenty", więc
+   malujemy nieregularne plamy, a nie poziome smugi. */
 function namalujRozowa(): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = 1024;
   c.height = 512;
   const ctx = c.getContext("2d")!;
-  const g = ctx.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0.0, "#b0407e");
-  g.addColorStop(0.4, "#f06fae");
-  g.addColorStop(0.62, "#ffa6cf");
-  g.addColorStop(0.8, "#e86ba6");
-  g.addColorStop(1.0, "#9c3a72");
-  ctx.fillStyle = g;
+  ctx.fillStyle = "#8a5038";
   ctx.fillRect(0, 0, 1024, 512);
-  // miękkie jaśniejsze pasma
-  for (let i = 0; i < 12; i++) {
+  /** plama z kopiami przesuniętymi o ±szerokość (bez szwu na kuli) */
+  const plama = (cx: number, cy: number, rx: number, ry: number, kolor: string, rozmycie: number) => {
     ctx.save();
-    ctx.filter = "blur(3px)";
-    ctx.fillStyle = `rgba(255,224,240,${(0.1 + Math.random() * 0.14).toFixed(3)})`;
-    ctx.fillRect(0, Math.random() * 512, 1024, 4 + Math.random() * 14);
+    ctx.filter = `blur(${rozmycie}px)`;
+    ctx.fillStyle = kolor;
+    const obrot = Math.random() * Math.PI; // ten sam dla wszystkich kopii
+    for (const przesun of [-1024, 0, 1024]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + przesun, cy, rx, ry, obrot, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
+  };
+  // jaśniejsze pyłowe pustynie
+  for (let i = 0; i < 40; i++) {
+    plama(Math.random() * 1024, 80 + Math.random() * 350, 30 + Math.random() * 110, 14 + Math.random() * 50,
+      `rgba(196,128,88,${(0.12 + Math.random() * 0.18).toFixed(3)})`, 14);
   }
+  // ciemne bazaltowe równiny
+  for (let i = 0; i < 34; i++) {
+    plama(Math.random() * 1024, 120 + Math.random() * 280, 20 + Math.random() * 90, 8 + Math.random() * 34,
+      `rgba(58,34,26,${(0.14 + Math.random() * 0.22).toFixed(3)})`, 10);
+  }
+  // drobny „szum" powierzchni — bez niego plamy wyglądają jak akwarela
+  for (let i = 0; i < 2200; i++) {
+    ctx.fillStyle = Math.random() < 0.5 ? "rgba(40,22,16,0.08)" : "rgba(220,160,120,0.06)";
+    ctx.fillRect(Math.random() * 1024, Math.random() * 512, 2, 2);
+  }
+  // czapy polarne: biel przechodząca w kolor powierzchni
+  const czapa = ctx.createLinearGradient(0, 0, 0, 512);
+  czapa.addColorStop(0, "rgba(236,232,226,0.95)");
+  czapa.addColorStop(0.07, "rgba(236,232,226,0.5)");
+  czapa.addColorStop(0.12, "rgba(236,232,226,0)");
+  czapa.addColorStop(0.9, "rgba(236,232,226,0)");
+  czapa.addColorStop(0.95, "rgba(236,232,226,0.45)");
+  czapa.addColorStop(1, "rgba(236,232,226,0.9)");
+  ctx.fillStyle = czapa;
+  ctx.fillRect(0, 0, 1024, 512);
   return c;
 }
 
-/* Turkusowa mini-planeta — te same kolory, co jej wersja CSS
-   w components/Ozdoby3D.tsx (stonowany, nie neonowy turkus). */
+/* LODOWY OLBRZYM (dawniej „turkusowa") — REALIZM, listopad 2026.
+   Wzór: Uran. Blady, chłodny błękit z zielonkawym odcieniem, prawie
+   bez detali — tylko ledwo widoczne pasy. Ta „gładkość" to jego
+   znak rozpoznawczy, więc nie dokładamy żadnych burz. */
 function namalujTurkusowa(): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = 1024;
   c.height = 512;
   const ctx = c.getContext("2d")!;
   const g = ctx.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0.0, "#183e40");
-  g.addColorStop(0.22, "#3a6d69");
-  g.addColorStop(0.45, "#5f9a95");
-  g.addColorStop(0.6, "#a6ccc8");
-  g.addColorStop(0.78, "#4b8580");
-  g.addColorStop(1.0, "#16383a");
+  g.addColorStop(0.0, "#7f9ea6");
+  g.addColorStop(0.25, "#9dbcc2");
+  g.addColorStop(0.5, "#aecbd0");
+  g.addColorStop(0.72, "#a2c0c6");
+  g.addColorStop(1.0, "#86a6ae");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 1024, 512);
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 10; i++) {
     ctx.save();
-    ctx.filter = "blur(4px)";
-    ctx.fillStyle = `rgba(214,238,235,${(0.05 + Math.random() * 0.1).toFixed(3)})`;
-    ctx.fillRect(0, Math.random() * 512, 1024, 3 + Math.random() * 12);
+    ctx.filter = "blur(6px)";
+    ctx.fillStyle = `rgba(230,244,246,${(0.03 + Math.random() * 0.05).toFixed(3)})`;
+    ctx.fillRect(0, Math.random() * 512, 1024, 6 + Math.random() * 16);
     ctx.restore();
   }
   return c;
@@ -244,7 +281,8 @@ function namalujPierscienie(): HTMLCanvasElement {
     alfa *= 1 - 0.92 * Math.exp(-Math.pow((r - SZCZELINA) / 13, 2));
 
     if (alfa <= 0.002) continue;
-    const kolor = r % 52 < 26 ? "201,191,255" : "209,124,232";
+    // REALIZM: pył i lód — piaskowa szarość zamiast liliowego i różu
+    const kolor = r % 52 < 26 ? "214,202,178" : "168,156,136";
     ctx.strokeStyle = `rgba(${kolor},${alfa.toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(srodek, srodek, r, 0, Math.PI * 2);
@@ -674,47 +712,159 @@ function namalujPoswiate(rgb: string): HTMLCanvasElement {
   return c;
 }
 
-/* ============ POLE GWIAZD ============ */
-/* W hero gwiazd NIE widać (kadr wygląda dokładnie jak na produkcji) —
-   rozjaśniają się dopiero, gdy ruszasz w podróż. Wtedy dają poczucie
-   ruchu i głębi podczas przelotów. */
-function poleGwiazd(ile: number, minR: number, maxR: number, rozmiar: number): THREE.Points {
+/* ============ POLE GWIAZD (REALIZM, listopad 2026) ============
+   Jak na prawdziwym zdjęciu nocnego nieba:
+   • gwiazdy są MALUTKIE i OSTRE — stały rozmiar w pikselach
+     (`sizeAttenuation: false`), a nie rozmyte kulki rosnące przy
+     zbliżeniu kamery. Dawniej wyglądały jak pyłki w świetle.
+   • jasność ma rozkład jak w naturze: tysiące ledwo widocznych,
+     setki średnich i garstka naprawdę jasnych,
+   • kolor zależy od temperatury gwiazdy — prawie wszystkie białe,
+     część lekko błękitnych (gorące), część lekko ciepłych (chłodne).
+     Delikatnie! Nasycone kolory od razu zdradzają grafikę.
+   • DROGA MLECZNA: dodatkowe, bardzo słabe gwiazdy zagęszczone
+     wzdłuż jednego pasa na niebie. Z daleka czyta się to jako
+     mglista smuga — bez żadnej „mgławicy" w CSS. */
+
+/* Malutki, ostry krążek — żeby gwiazda nie była kwadratowym pikselem. */
+function namalujPunktGwiazdy(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = 32;
+  c.height = 32;
+  const ctx = c.getContext("2d")!;
+  const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, "rgba(255,255,255,1)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.85)");
+  g.addColorStop(0.6, "rgba(255,255,255,0.18)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 32, 32);
+  return c;
+}
+
+/** Losowy kolor gwiazdy wg „temperatury" (bardzo słabo nasycony). */
+function kolorGwiazdy(k: THREE.Color) {
+  const t = Math.random();
+  if (t < 0.72) k.setRGB(1, 1, 1);
+  else if (t < 0.88) k.setRGB(0.82, 0.88, 1); // gorąca, błękitnawa
+  else k.setRGB(1, 0.93, 0.84); // chłodniejsza, ciepła
+}
+
+/**
+ * Jedna warstwa gwiazd na sferze o promieniu ~R wokół kamery.
+ * `rozmiarPx` — średnica w PIKSELACH ekranu (nie rośnie przy zbliżeniu),
+ * `jasnosc` — [min, max] jasności pojedynczej gwiazdy,
+ * `pas` — jeśli podany, gwiazdy skupiają się wokół wielkiego koła
+ *         nieba (Droga Mleczna); liczba = szerokość pasa.
+ */
+function poleGwiazd(
+  ile: number,
+  R: number,
+  rozmiarPx: number,
+  jasnosc: [number, number],
+  pas?: number
+): THREE.Points {
   const pozycje = new Float32Array(ile * 3);
   const kolory = new Float32Array(ile * 3);
   const k = new THREE.Color();
+  // oś pasa Drogi Mlecznej — przechylona, żeby smuga szła ukosem
+  const osPasa = new THREE.Vector3(0.35, 0.82, -0.45).normalize();
+  const v = new THREE.Vector3();
   for (let i = 0; i < ile; i++) {
-    // losowy punkt na sferycznej powłoce (równomiernie)
+    // losowy kierunek na sferze (równomiernie)
     const u = Math.random() * 2 - 1;
     const fi = Math.random() * Math.PI * 2;
-    const r = minR + Math.random() * (maxR - minR);
     const s = Math.sqrt(1 - u * u);
-    pozycje[i * 3] = s * Math.cos(fi) * r;
-    pozycje[i * 3 + 1] = u * r;
-    pozycje[i * 3 + 2] = s * Math.sin(fi) * r;
-    // paleta: biel, chłodny błękit, ciepła kość — różna jasność
-    const typ = Math.random();
-    if (typ < 0.7) k.setRGB(1, 1, 1);
-    else if (typ < 0.88) k.setRGB(0.72, 0.82, 1);
-    else k.setRGB(1, 0.9, 0.75);
-    const jasnosc = 0.25 + Math.random() * 0.75;
-    kolory[i * 3] = k.r * jasnosc;
-    kolory[i * 3 + 1] = k.g * jasnosc;
-    kolory[i * 3 + 2] = k.b * jasnosc;
+    v.set(s * Math.cos(fi), u, s * Math.sin(fi));
+    if (pas !== undefined) {
+      // „spłaszczamy" kierunek w stronę płaszczyzny pasa:
+      // odejmujemy większość składowej wzdłuż osi pasa
+      const wzdluzOsi = v.dot(osPasa);
+      const zostaw = pas * (Math.random() * 2 - 1) * Math.random();
+      v.addScaledVector(osPasa, -wzdluzOsi + zostaw).normalize();
+    }
+    const r = R * (0.92 + Math.random() * 0.16);
+    pozycje[i * 3] = v.x * r;
+    pozycje[i * 3 + 1] = v.y * r;
+    pozycje[i * 3 + 2] = v.z * r;
+    kolorGwiazdy(k);
+    // potęga = dużo ciemnych, mało jasnych (jak w naturze)
+    const j = jasnosc[0] + Math.pow(Math.random(), 2.4) * (jasnosc[1] - jasnosc[0]);
+    kolory[i * 3] = k.r * j;
+    kolory[i * 3 + 1] = k.g * j;
+    kolory[i * 3 + 2] = k.b * j;
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.BufferAttribute(pozycje, 3));
   geo.setAttribute("color", new THREE.BufferAttribute(kolory, 3));
   const mat = new THREE.PointsMaterial({
-    size: rozmiar,
-    map: new THREE.CanvasTexture(namalujPoswiate("255,255,255")),
+    size: rozmiarPx * Math.min(window.devicePixelRatio, 2),
+    map: new THREE.CanvasTexture(namalujPunktGwiazdy()),
     transparent: true,
-    opacity: 0,
+    opacity: 1,
     depthWrite: false,
     vertexColors: true,
     blending: THREE.AdditiveBlending,
-    sizeAttenuation: true,
+    sizeAttenuation: false, // ⭐ stały rozmiar w pikselach = ostre gwiazdy
+    toneMapped: false,
   });
   return new THREE.Points(geo, mat);
+}
+
+/* ============ ATMOSFERA (REALIZM, listopad 2026) ============
+   Cienka, świecąca obwódka na krawędzi planety — to, co na zdjęciach
+   z orbity odróżnia planetę od kulki z plastiku.
+
+   Jak to działa (shader = mały program dla karty graficznej):
+   • rysujemy drugą kulę, odrobinę większą od planety,
+   • świeci tylko tam, gdzie patrzymy na nią „pod kątem" — przy
+     krawędzi tarczy (efekt Fresnela: im bardziej ukośnie, tym
+     więcej powietrza na drodze wzroku, więc tym jaśniej),
+   • a do tego tylko po stronie DZIENNEJ — na nocnej stronie
+     atmosfera gaśnie razem z planetą.
+   Mieszanie „additive" = obwódka tylko DODAJE światła, nigdy
+   nie przyciemnia tego, co za nią. */
+function atmosfera(
+  promien: number,
+  kolor: THREE.Color,
+  moc: number,
+  kierunekSwiatla: THREE.Vector3
+): THREE.Mesh {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uKolor: { value: kolor },
+      uMoc: { value: moc },
+      uSwiatlo: { value: kierunekSwiatla.clone().normalize() },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vNormalSwiat;
+      varying vec3 vDoKamery;
+      void main() {
+        vec4 swiat = modelMatrix * vec4(position, 1.0);
+        vNormalSwiat = normalize(mat3(modelMatrix) * normal);
+        vDoKamery = normalize(cameraPosition - swiat.xyz);
+        gl_Position = projectionMatrix * viewMatrix * swiat;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uKolor;
+      uniform float uMoc;
+      uniform vec3 uSwiatlo;
+      varying vec3 vNormalSwiat;
+      varying vec3 vDoKamery;
+      void main() {
+        float krawedz = 1.0 - max(dot(vNormalSwiat, vDoKamery), 0.0);
+        float fresnel = pow(krawedz, 3.2);
+        // dzień/noc: miękkie przejście przez terminator
+        float dzien = smoothstep(-0.25, 0.45, dot(vNormalSwiat, uSwiatlo));
+        gl_FragColor = vec4(uKolor * fresnel * dzien * uMoc, 1.0);
+      }
+    `,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+  });
+  return new THREE.Mesh(new THREE.SphereGeometry(promien * 1.035, 64, 64), mat);
 }
 
 /* ============ GŁÓWNA FUNKCJA — budowa świata ============ */
@@ -752,6 +902,11 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(pojemnik.clientWidth, pojemnik.clientHeight);
+  /* REALIZM: filmowe mapowanie tonów (ACES) — to samo, którego używa
+     przemysł filmowy. Miękko „dociska" najjaśniejsze miejsca zamiast
+     je przepalać na płaską biel, a cienie zostawia głębokie. */
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
   renderer.domElement.style.pointerEvents = "none";
   pojemnik.appendChild(renderer.domElement);
 
@@ -782,20 +937,39 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
      z nich korzystamy.
      ============================================================ */
 
-  /* — światła: 1:1 z produkcyjnej sceny hero — */
-  scena.add(new THREE.AmbientLight(0xffffff, 0.5));
-  const swiatloGlowne = new THREE.DirectionalLight(0xffffff, 2.2);
-  swiatloGlowne.position.set(-4, 2.5, 3);
+  /* — światła: REALIZM (listopad 2026) —
+     W kosmosie nie ma „światła z otoczenia": nie ma powietrza, które
+     rozpraszałoby blask. Dlatego dawne światło otoczenia 0.5 (które
+     rozjaśniało planety ze wszystkich stron naraz i spłaszczało je)
+     spadło prawie do zera. Zostaje JEDNO mocne źródło z boku —
+     i każda kula dostaje dzienną i nocną stronę z miękką granicą
+     (terminatorem). To ona robi z kółek prawdziwe planety. */
+  scena.add(new THREE.AmbientLight(0xffffff, 0.035));
+  const swiatloGlowne = new THREE.DirectionalLight(0xfff8ef, 3.1);
+  // z lewej i lekko z przodu: z kamery widać dzień po lewej, noc po prawej
+  swiatloGlowne.position.set(-6, 1.6, 1.4);
   scena.add(swiatloGlowne);
-  // ciepłe światło „od słońca"
-  const swiatloSlonca = new THREE.PointLight(0xfff4d0, 1.4, 0, 0);
+  // słabe, ciepłe światło „od słońca" — dla bliskich ujęć gwiazdy
+  const swiatloSlonca = new THREE.PointLight(0xfff4e0, 0.8, 0, 0);
   swiatloSlonca.position.copy(POZ_SLONCA);
   scena.add(swiatloSlonca);
 
-  /* — gwiazdy (niewidoczne w hero, rozjaśniają się w podróży) — */
-  const gwiazdyDaleko = poleGwiazd(4200, 60, 110, 0.42);
-  const gwiazdyBlisko = poleGwiazd(600, 20, 45, 0.24);
+  /* — gwiazdy: trzy warstwy + Droga Mleczna, widoczne od początku — */
+  const gwiazdyDaleko = new THREE.Group();
+  gwiazdyDaleko.add(
+    poleGwiazd(5200, 100, 1.4, [0.12, 0.55]), // tło: ledwo widoczne
+    poleGwiazd(900, 100, 2.0, [0.35, 0.9]), //   średnie
+    poleGwiazd(70, 100, 2.8, [0.75, 1.0]), //    nieliczne jasne
+    poleGwiazd(9000, 102, 1.2, [0.05, 0.26], 0.16) // pas Drogi Mlecznej
+  );
+  // bliska warstwa: rzadka, daje paralaksę w czasie przelotów
+  const gwiazdyBlisko = poleGwiazd(500, 34, 1.6, [0.3, 0.8]);
   scena.add(gwiazdyDaleko, gwiazdyBlisko);
+  /** wszystkie materiały gwiazd — do płynnego rozjaśniania */
+  const materialyGwiazd: THREE.PointsMaterial[] = [];
+  for (const o of [...gwiazdyDaleko.children, gwiazdyBlisko]) {
+    materialyGwiazd.push((o as THREE.Points).material as THREE.PointsMaterial);
+  }
 
   /* ========== PLANETA GŁÓWNA (z pierścieniami i księżycami) ========== */
   const uklad = new THREE.Group();
@@ -813,6 +987,10 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
     })
   );
   uklad.add(planeta);
+  // kierunek „do słońca" — wspólny dla wszystkich atmosfer
+  const doSwiatla = swiatloGlowne.position.clone().normalize();
+  // atmosfera olbrzyma: ciepła, piaskowa mgiełka na krawędzi
+  uklad.add(atmosfera(R_OLBRZYM, new THREE.Color(1.0, 0.86, 0.66), 0.9, doSwiatla));
 
   const tPierscieni = tekstura(namalujPierscienie(), false);
   tPierscieni.anisotropy = 8; // ostre pasma także pod ostrym kątem
@@ -843,7 +1021,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
     /* Po ściszeniu rzeźby tarcza zrobiła się ciemna jak asteroida,
        więc podnosimy JASNOŚĆ BAZOWĄ — bez dotykania kontrastu.
        To ważne rozróżnienie: jaśniej ≠ bardziej krzykliwie. */
-    bazowy: [190, 185, 210] as [number, number, number],
+    bazowy: [176, 173, 168] as [number, number, number], // REALIZM: neutralna szarość regolitu
     /* Mniej kraterów niż w pierwszej wersji, za to WIĘCEJ MÓRZ.
        To jest sedno poprawki: rozpoznawalny Księżyc to przede
        wszystkim ciemne plamy mórz, a nie gęsto upakowane kratery.
@@ -887,7 +1065,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       metalness: 0,
       // emisja mocno ściszona: wcześniej rozjaśniała cienie tak,
       // że rzeźba i tak by ich nie pokazała
-      emissive: 0x14111f,
+      emissive: 0x040404,
   });
   const ksiezyc = new THREE.Mesh(
     new THREE.SphereGeometry(R_KSIEZYC, 96, 96),
@@ -958,7 +1136,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
   // czterokrotnie mniejsza — po co liczyć detal, którego nie widać.
   const powKsiezyca2 = zbudujKsiezyc({
     szer: 512,
-    bazowy: [211, 205, 242],
+    bazowy: [188, 185, 180],
     duze: 5,
     srednie: 18,
     male: 50,
@@ -974,68 +1152,55 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       map: tekstura(powKsiezyca2.kolor),
       normalMap: tekstura(powKsiezyca2.normalna, false),
       roughness: 0.9,
-      emissive: 0x18142a,
+      emissive: 0x040404,
       transparent: true, // patrz „NIE ZASŁANIAJ KADRU" niżej
     })
   );
   if (POKAZ_DODATKOWE_CIALA) uklad.add(ksiezyc2);
 
-  // poświata za planetą
-  const poswiata = new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map: tekstura(namalujPoswiate("139,124,247"), false),
-      transparent: true,
-      depthWrite: false,
-    })
-  );
-  poswiata.scale.set(5.6, 5.6, 1);
-  poswiata.position.set(SRODEK_OLBRZYMA.x, SRODEK_OLBRZYMA.y, -1.6);
-  scena.add(poswiata);
+  /* REALIZM (listopad 2026): usunięte kolorowe POŚWIATY za planetami
+     (fioletowa za olbrzymem, różowa i turkusowa za małymi planetami).
+     Planety nie świecą — odbijają światło. Kolorowa aura to od razu
+     „grafika z bajki". Zamiast niej każda kula ma terminator
+     (patrz światła wyżej) — to on daje głębię. */
 
-  /* ========== RÓŻOWA PLANETA ========== */
+  /* ========== PLANETA SKALISTA (w kodzie nadal „różowa") ==========
+     Wygląd: rdzawa, jak Mars — patrz namalujRozowa(). */
   const plotnoRozowej = namalujRozowa();
   const rozowa = new THREE.Mesh(
     new THREE.SphereGeometry(R_ROZOWA, 72, 72),
-    new THREE.MeshStandardMaterial({ map: tekstura(plotnoRozowej), roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ map: tekstura(plotnoRozowej), roughness: 0.95 })
   );
   rozowa.position.copy(POZ_ROZOWEJ);
-  if (POKAZ_DODATKOWE_CIALA) scena.add(rozowa);
-  const poswiataRoz = new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map: tekstura(namalujPoswiate("240,111,174"), false),
-      transparent: true,
-      depthWrite: false,
-    })
-  );
-  poswiataRoz.scale.set(2.1, 2.1, 1);
-  poswiataRoz.position.copy(POZ_ROZOWEJ).setZ(POZ_ROZOWEJ.z - 0.2);
-  if (POKAZ_DODATKOWE_CIALA) scena.add(poswiataRoz);
+  if (POKAZ_DODATKOWE_CIALA) {
+    scena.add(rozowa);
+    // rzadka atmosfera jak na Marsie: cienka, rdzawo-różowa mgiełka
+    const atmRozowej = atmosfera(R_ROZOWA, new THREE.Color(1.0, 0.62, 0.46), 0.55, doSwiatla);
+    atmRozowej.position.copy(POZ_ROZOWEJ);
+    scena.add(atmRozowej);
+  }
 
-  /* ========== TURKUSOWA MINI-PLANETA (z księżycem) ========== */
-  // W klasycznej wersji strony jest to ozdoba CSS (Ozdoby3D.tsx);
-  // tu musi być prawdziwą kulą, bo kamera do niej podlatuje.
+  /* ========== LODOWY OLBRZYM (w kodzie nadal „turkusowa") ==========
+     Wygląd: blady błękit, jak Uran — patrz namalujTurkusowa(). */
   const plotnoTurkusowej = namalujTurkusowa();
   const turkusowa = new THREE.Mesh(
     new THREE.SphereGeometry(R_TURKUSOWA, 64, 64),
-    new THREE.MeshStandardMaterial({ map: tekstura(plotnoTurkusowej), roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ map: tekstura(plotnoTurkusowej), roughness: 0.7 })
   );
   turkusowa.position.copy(POZ_TURKUSOWEJ);
-  if (POKAZ_DODATKOWE_CIALA) scena.add(turkusowa);
-  const poswiataTurk = new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map: tekstura(namalujPoswiate("95,154,149"), false),
-      transparent: true,
-      depthWrite: false,
-    })
-  );
-  poswiataTurk.scale.set(1.5, 1.5, 1);
-  poswiataTurk.position.copy(POZ_TURKUSOWEJ).setZ(POZ_TURKUSOWEJ.z - 0.2);
-  if (POKAZ_DODATKOWE_CIALA) scena.add(poswiataTurk);
+  if (POKAZ_DODATKOWE_CIALA) {
+    scena.add(turkusowa);
+    // gęsta atmosfera lodowego olbrzyma: wyraźny błękitny rąbek —
+    // to on robi „horyzont z orbity" w scenie Proces
+    const atmTurkusowej = atmosfera(R_TURKUSOWA, new THREE.Color(0.55, 0.8, 1.0), 1.6, doSwiatla);
+    atmTurkusowej.position.copy(POZ_TURKUSOWEJ);
+    scena.add(atmTurkusowej);
+  }
   // jej mały księżyc (na produkcji krąży w PRZECIWNĄ stronę niż
   // księżyce olbrzyma — zachowujemy ten szczegół)
   const powKsiezycaT = zbudujKsiezyc({
     szer: 512,
-    bazowy: [215, 232, 229],
+    bazowy: [182, 180, 176],
     duze: 3,
     srednie: 12,
     male: 32,
@@ -1049,7 +1214,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       map: tekstura(powKsiezycaT.kolor),
       normalMap: tekstura(powKsiezycaT.normalna, false),
       roughness: 0.85,
-      emissive: 0x142826,
+      emissive: 0x040404,
       transparent: true, // patrz „NIE ZASŁANIAJ KADRU" niżej
     })
   );
@@ -1062,7 +1227,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
      post-processingu, żeby wyglądało 1:1 jak w hero. */
   const slonce = new THREE.Mesh(
     new THREE.SphereGeometry(R_SLONCE, 64, 64),
-    new THREE.MeshBasicMaterial({ map: tekstura(namalujSlonce()) })
+    new THREE.MeshBasicMaterial({ map: tekstura(namalujSlonce()), toneMapped: false })
   );
   slonce.position.copy(POZ_SLONCA);
   scena.add(slonce);
@@ -1092,7 +1257,7 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.9,
+      opacity: 0.26, // REALIZM: delikatne promienie zamiast wachlarza
     })
   );
   promienie.scale.set(7.4, 7.4, 1);
@@ -1100,7 +1265,8 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
   scena.add(promienie);
   const halo = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: tekstura(namalujPoswiate("255,236,150"), false),
+      map: tekstura(namalujPoswiate("255,240,214"), false), // biało-ciepłe halo, nie żółte
+      opacity: 0.4,
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -1517,13 +1683,12 @@ export function zbudujLot(pojemnik: HTMLDivElement): SilnikLotu {
       poinformujOPozycji?.(pozycjaPodrozy);
     }
 
-    // gwiazdy: niewidoczne w hero (kadr 1:1 z produkcją), rozjaśniają
-    // się dopiero w podróży. Jadą razem z kamerą — daleka warstwa jak
-    // kopuła nieba, bliska z opóźnieniem (paralaksa w locie).
-    const celGwiazd = aktywnyPrzystanek > 0 || !wPostoju ? 1 : 0;
-    krycieGwiazd += (celGwiazd - krycieGwiazd) * Math.min(1, dt * 1.6);
-    (gwiazdyDaleko.material as THREE.PointsMaterial).opacity = krycieGwiazd * 0.9;
-    (gwiazdyBlisko.material as THREE.PointsMaterial).opacity = krycieGwiazd * 0.7;
+    // gwiazdy: widoczne od pierwszego kadru (czarne niebo bez gwiazd
+    // wyglądałoby jak pusta strona), łagodnie rozjaśniane na starcie.
+    // Jadą razem z kamerą — daleka warstwa jak kopuła nieba, bliska
+    // z opóźnieniem (paralaksa w locie).
+    krycieGwiazd += (1 - krycieGwiazd) * Math.min(1, dt * 1.2);
+    for (const m of materialyGwiazd) m.opacity = krycieGwiazd;
     gwiazdyDaleko.position.copy(kamera.position);
     gwiazdyDaleko.rotation.y += dt * 0.0035;
     gwiazdyBlisko.position.copy(kamera.position).multiplyScalar(0.88);

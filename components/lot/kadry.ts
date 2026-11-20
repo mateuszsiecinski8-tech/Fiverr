@@ -211,15 +211,21 @@ export const PRZYSTANKI: Przystanek[] = [
   {
     nazwa: "portfolio",
     cel: { typ: "punkt", v: SRODEK_OLBRZYMA },
-    kierunek: { typ: "staly", v: [-0.6, 0.35, 0.72] },
+    /* KADR FILMOWY (listopad 2026): „żabia perspektywa".
+       Kamera stoi tuż POD płaszczyzną pierścieni i patrzy lekko
+       w górę — pierścienie przecinają kadr jak cienka, ostra
+       krzywa, a olbrzym jest większy i wychodzi poza prawą
+       krawędź. Mocniejszy przechył (-12°) dodaje dynamiki,
+       jak w ujęciach z sond kosmicznych. */
+    kierunek: { typ: "staly", v: [-0.72, -0.1, 0.68] },
     promien: R_OLBRZYM,
-    ulamek: 0.4,
-    fov: 46,
-    obrot: -5,
+    ulamek: 0.56,
+    fov: 44,
+    obrot: -12,
     // odsunięte bardziej w prawo niż w pozostałych scenach: mozaika
     // projektów jest szeroka, a jasny brzeg olbrzyma nie powinien
     // świecić dokładnie pod kafelkami
-    kadr: { x: 0.31, y: -0.04 },
+    kadr: { x: 0.4, y: 0.02 },
   },
 
   /* 3. PROCES — TURKUSOWA planeta.
@@ -232,10 +238,15 @@ export const PRZYSTANKI: Przystanek[] = [
     cel: { typ: "punkt", v: POZ_TURKUSOWEJ },
     kierunek: { typ: "odPunktu", skad: SRODEK_OLBRZYMA },
     promien: R_TURKUSOWA,
-    ulamek: 0.3,
-    fov: 52,
-    obrot: 10,
-    kadr: { x: 0.05, y: 0.42 },
+    /* KADR FILMOWY (listopad 2026): HORYZONT Z ORBITY.
+       Kamera schodzi bardzo nisko nad lodowego olbrzyma — z kuli
+       zostaje tylko łagodny łuk horyzontu na dole ekranu, jak na
+       zdjęciach ze stacji kosmicznej. Cztery kroki „Procesu" stoją
+       nad nim, na czarnym niebie. */
+    ulamek: 1.7,
+    fov: 50,
+    obrot: 5,
+    kadr: { x: 0.0, y: 2.15 },
   },
 
   /* 4. OPINIE — RÓŻOWA planeta.
@@ -244,12 +255,17 @@ export const PRZYSTANKI: Przystanek[] = [
   {
     nazwa: "opinie",
     cel: { typ: "punkt", v: POZ_ROZOWEJ },
-    kierunek: { typ: "odPunktu", skad: POZ_TURKUSOWEJ },
+    /* KADR FILMOWY (listopad 2026): PLANETA W PÓŁFAZIE.
+       Kamera patrzy prostopadle do światła, więc rdzawa planeta
+       ma oświetloną lewą połowę i nocną prawą — z miękką granicą
+       dnia i nocy (terminatorem). To najbardziej „fotograficzne"
+       ujęcie planety: od razu widać, że jest kulą w przestrzeni. */
+    kierunek: { typ: "staly", v: [0.3, 0.16, 1] },
     promien: R_ROZOWA,
-    ulamek: 0.24,
-    fov: 52,
-    obrot: -7,
-    kadr: { x: -0.22, y: 0.28 },
+    ulamek: 0.36,
+    fov: 48,
+    obrot: -4,
+    kadr: { x: -0.26, y: 0.22 },
   },
 
   /* 5. KONTAKT — FINAŁ: SŁOŃCE JAKO PODŁOGA (runda v3).
