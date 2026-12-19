@@ -414,9 +414,16 @@ export default function Scena3D() {
       {tryb === "3d" && (
         <>
           {!gotowa && <Spinner />}
+          {/* Na dużych ekranach płótno jest SZERSZE niż kolumna: sięga aż do
+              prawej krawędzi ekranu (i tyle samo w lewo, żeby środek sceny
+              został w tym samym miejscu — planety się nie przesuwają).
+              Dawniej płótno kończyło się na krawędzi kolumny i różowa
+              planeta była „ucięta" pionową linią na środku tła.
+              To, co wystaje poza ekran, przycina sekcja hero (overflow-hidden).
+              Szerokość = kolumna + 2 × odstęp kolumny od krawędzi ekranu. */}
           <div
             ref={pojemnik}
-            className={`h-full w-full transition-opacity duration-1000 ${
+            className={`h-full w-full lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-[calc(100%+4rem+max(0px,100vw-98rem))] lg:-translate-x-1/2 transition-opacity duration-1000 ${
               gotowa ? "opacity-100" : "opacity-0"
             }`}
           />

@@ -21,7 +21,10 @@ export default function Hero({ scena3d = true }: { scena3d?: boolean } = {}) {
   return (
     <section
       id="start"
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pt-16 md:px-8"
+      // items-center-safe = wyśrodkuj w pionie, ALE gdy treść jest wyższa
+      // niż ekran (np. laptop z powiększeniem 125%), zacznij od góry.
+      // Zwykłe items-center wypychało wtedy plakietkę „Available…" pod logo.
+      className="relative flex min-h-screen items-center-safe overflow-hidden px-5 pt-16 md:px-8"
     >
       {/* Dryfujące poświaty w tle — czysto dekoracyjne */}
       <div
@@ -40,7 +43,9 @@ export default function Hero({ scena3d = true }: { scena3d?: boolean } = {}) {
           pod spodem; [&_a]:pointer-events-auto przywraca klikalność
           wszystkich przycisków/linków w środku */}
       <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[94rem] py-24 [&_a]:pointer-events-auto md:py-28 lg:grid lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-2">
-      <div>
+      {/* relative z-10 = tekst zawsze NAD sceną 3D (płótno sięga teraz
+          trochę pod lewą kolumnę) */}
+      <div className="relative z-10">
         {/* Zielona kropka + „Dostępny do projektów" */}
         <div className="wjazd">
           <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/60 px-4 py-1.5 text-sm font-medium text-zinc-600 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">
