@@ -71,7 +71,23 @@ body {
    ANIMACJE „PREMIUM" — dodatkowa warstwa efektów
    ============================================================ */
 
-/* Elegancki pasek przewijania — mały detal, wielkie wrażenie */
+/* GŁÓWNY PASEK PRZEWIJANIA STRONY — UKRYTY (grudzień 2026).
+   Dlaczego: na Windowsie pasek zabiera ~10 px po prawej, a scena 3D
+   (position: fixed) kończy się PRZED nim. Planety i księżyce były przez
+   to „ucięte" czarnym pionowym paskiem przy prawej krawędzi.
+   Bez paska scena sięga do samej krawędzi ekranu. Przewijanie działa
+   normalnie (kółko, gładzik, klawisze), a postęp pokazuje cienka
+   kreska u góry (components/ScrollProgress.tsx).
+   Dotyczy TYLKO całej strony — małe przewijane elementy wewnątrz
+   zachowują swój elegancki pasek (style poniżej). */
+html {
+  scrollbar-width: none; /* Chrome, Edge, Firefox */
+}
+html::-webkit-scrollbar {
+  display: none; /* Safari i starsze Chrome */
+}
+
+/* Elegancki pasek przewijania (dla przewijanych elementów w środku strony) */
 ::-webkit-scrollbar {
   width: 10px;
 }
